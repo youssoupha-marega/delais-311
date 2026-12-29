@@ -97,7 +97,7 @@ if __name__ == "__main__":
         base.execute(TABLE, [str(BRUT / "demandes.csv")])
         rapport = controler(base, source)
     texte = json.dumps(rapport, ensure_ascii=False, indent=1) + "\n"
-    (RACINE / "resultats" / "qualite.json").write_text(texte, encoding="utf-8")
+    (RACINE / "resultats" / "qualite.json").write_text(texte, encoding="utf-8", newline="\n")
     print(texte)
     if not all(rapport["regles"].values()):
         sys.exit("Contrôle de qualité échoué : le calcul s'arrête.")

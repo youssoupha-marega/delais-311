@@ -43,6 +43,11 @@ class Delai(Courbe):
     arrondissement: str
     cas_ville: int
     cas_local: int
+    ecart_arrondissement: float | None = Field(
+        description="Plus grand écart entre prévu et réel pendant le test, en points. "
+        "Vide si moins de 500 demandes."
+    )
+    ecart_type: float | None = Field(description="Même mesure, pour ce type de demande")
     motifs: dict[str, float] = Field(description="Part de chaque motif de fermeture, en ville")
 
 
@@ -50,8 +55,10 @@ class Partie(Courbe):
     id: int
     type: str
     arrondissement: str
-    depot: date
-    duree: float | None = Field(description="Durée réelle en jours, vide si encore ouverte")
+    mois: str = Field(description="Mois du dépôt. La date exacte n'est pas donnée.")
+    tranche: int = Field(
+        description="0 : moins de 3 jours, 1 : 3 à 10, 2 : 10 à 30, 3 : 30 à 90, 4 : plus"
+    )
 
 
 class Sante(BaseModel):
@@ -86,6 +93,14 @@ def lire_courbe(texte: str) -> dict:
 @cache
 def resultats(nom: str) -> dict:
     return json.loads((RACINE / "resultats" / f"{nom}.json").read_text(encoding="utf-8"))
+
+
+def ecart(groupe: str, nom: str) -> float | None:
+    s = resultats("test")[groupe].get(nom)
+    if s is None or s["demandes"] < 500:
+        return None
+    points = (s[f"apres_{j}"] for j in (3, 10, 30, 90))
+    return round(100 * max(abs(p["prevu"] - p["reel"]) for p in points), 1)
 
 
 app = FastAPI(
@@ -131,6 +146,8 @@ def delai(base: Base, type: Texte, arrondissement: Texte) -> Delai:
         arrondissement=arrondissement,
         cas_ville=r["cas_ville"],
         cas_local=r["cas_local"],
+        ecart_arrondissement=ecart("par_arrondissement", arrondissement),
+        ecart_type=ecart("par_type", type),
         motifs={k: round(v / total, 4) for k, v in motifs.items()},
         **lire_courbe(r["courbe"]),
     )
@@ -143,7 +160,7 @@ def deviner(base: Base, id: Annotated[int | None, Query(ge=0)] = None) -> Partie
     r = base.execute("select * from parties where id = ?", (numero,)).fetchone()
     if r is None:
         raise HTTPException(404, "Cette demande n'existe pas.")
-    champs = {k: r[k] for k in ("id", "type", "arrondissement", "depot", "duree")}
+    champs = {k: r[k] for k in ("id", "type", "arrondissement", "mois", "tranche")}
     return Partie(**champs, **lire_courbe(r["courbe"]))
 
 

@@ -2,10 +2,10 @@
 
 import json
 import sqlite3
+from collections import Counter
 
 import duckdb
 import numpy as np
-import pandas as pd
 
 from delais.courbes import MINIMUM, MOIS, Methodes
 from delais.evaluer import PERIODES
@@ -20,7 +20,7 @@ create table courbes (
     courbe text, motifs text, primary key (type, arrondissement)
 );
 create table parties (
-    id integer primary key, type text, arrondissement text, depot text, courbe text, duree real
+    id integer primary key, type text, arrondissement text, mois text, courbe text, tranche integer
 );
 create table infos (cle text primary key, valeur text);
 """
@@ -32,12 +32,48 @@ where fermee and depot < t and depot >= t - interval {mois} month
 group by all
 """
 
-# Demandes prises au hasard dans le test, avec un tirage que n'importe qui peut refaire.
+# Le jeu ne doit permettre à personne de retrouver une demande dans le fichier de la Ville.
+# Seulement l'espace public, jamais un logement ni une personne.
+TYPES_DU_JEU = [
+    "Dépôt illégal - Déchets",
+    "Nid-de-poule",
+    "Nettoyage du domaine public",
+    "Pavage - Réparation",
+    "Opération déneigement",
+    "Éclairage existant - Entretien",
+    "Feux de circulation - Entretien",
+    "Signalisation - Circulation - Études",
+    "Élagage",
+    "Balai mécanique",
+    "Puisard/TH-Refoulement/Débordement/Blocage",
+    "Signalisation écrite -  Entretien",
+    "Trottoir glissant",
+    "Chaussée glissante",
+    "Branche tombée",
+    "Parc - Propreté",
+    "Mobilier urbain",
+    "Débris sur la voie publique",
+    "Graffitis - Domaine public",
+    "Panier de rue à vider",
+]
+
+# Tirage au hasard que n'importe qui peut refaire. Il faut 5 demandes de même type, mois,
+# arrondissement et tranche. La date et la durée exactes ne sont jamais gardées.
 TIRAGE = """
-select id, type, arrondissement, depot, case when fermee then duree end as duree
+select
+    type,
+    arrondissement,
+    case
+        when not fermee or duree >= 90 then 4
+        when duree >= 30 then 3
+        when duree >= 10 then 2
+        when duree >= 3 then 1
+        else 0
+    end as tranche
 from demandes
-where depot >= ? and depot < ?::timestamp + interval 1 month
-    and type is not null and arrondissement is not null
+where depot >= ? and depot < ?::timestamp + interval 1 month and type in (select unnest(?))
+    and arrondissement is not null
+qualify count(*) over (partition by type, arrondissement, tranche) >= 5
 order by hash(id) limit {n}
 """
 
@@ -57,7 +93,10 @@ if __name__ == "__main__":
         motifs = base.execute(MOTIFS.format(mois=MOIS), [t]).df()
         ville = motifs.groupby(["type", "statut"])["n"].sum()
         villes, locaux = m.tables["annee"]
-        arrondissements = sorted({a for _, a in locaux})
+        par_arr = Counter()
+        for (_, a), (n, _) in locaux.items():
+            par_arr[a] += n
+        arrondissements = sorted(a for a, n in par_arr.items() if n >= MINIMUM)
         lignes = []
         for type_ in sorted(villes):
             if m.cas(type_) < MINIMUM:
@@ -71,13 +110,11 @@ if __name__ == "__main__":
         parties = []
         for mois in PERIODES["test"]:
             passe = Methodes(base, mois)
-            tirage = base.execute(TIRAGE.format(n=PAR_MOIS), [mois, mois]).df()
+            tirage = base.execute(TIRAGE.format(n=PAR_MOIS), [mois, mois, TYPES_DU_JEU]).df()
             for r in tirage.itertuples():
-                if passe.cas(r.type) >= MINIMUM:
-                    c = en_milliemes(passe.courbe(methode, r.type, r.arrondissement, k))
-                    duree = None if pd.isna(r.duree) else round(r.duree, 2)
-                    depot = f"{r.depot:%Y-%m-%d}"
-                    parties.append((len(parties), r.type, r.arrondissement, depot, c, duree))
+                c = en_milliemes(passe.courbe(methode, r.type, r.arrondissement, k))
+                n = len(parties)
+                parties.append((n, r.type, r.arrondissement, f"{mois:%Y-%m}", c, r.tranche))
         sortie.executemany("insert into parties values (?, ?, ?, ?, ?, ?)", parties)
         infos = {"jusqu_au": f"{t:%Y-%m-%d}", "methode": methode, "mois": MOIS}
         sortie.executemany("insert into infos values (?, ?)", list(infos.items()))

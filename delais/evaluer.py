@@ -18,6 +18,7 @@ PERIODES = {
     "test": [date(2025, m, 1) for m in range(9, 13)] + [date(2026, m, 1) for m in range(1, 9)],
 }
 K = [10, 30, 100, 300]
+ASSEZ = 500  # Demandes nécessaires pour publier un écart par type ou par arrondissement.
 
 ARRIVEES = """
 select
@@ -68,16 +69,22 @@ def un_mois(t: date, variantes: list[tuple[str, int]]) -> tuple[pd.DataFrame, di
                 ligne[f"prevu_{h}"] = n * c[h]
                 ligne[f"reel_{h}"] = n * ferme
             ligne["dedans"] = n * part_dedans(c, jour)
+            # Même fourchette lue en jours entiers, comme sur le site.
+            bas, haut = np.searchsorted(c, 0.10), np.searchsorted(c, 0.90)
+            ligne["dedans_jours"] = n * ((jour + 1 >= bas) & ((haut > JOURS) | (jour < haut)))
             lignes.append(pd.DataFrame(ligne))
     d = pd.concat(lignes)
-    return d.groupby(["mois", "arr", "semaine", "methode", "k"], as_index=False).sum(
+    return d.groupby(["mois", "type", "arr", "semaine", "methode", "k"], as_index=False).sum(
         numeric_only=True
     ), bilan
 
 
 def scores(d: pd.DataFrame) -> dict:
     n = d["n"].sum()
-    r = {"brier": round(float(sum(d[f"brier_{h}"].sum() for h in DELAIS) / n / len(DELAIS)), 5)}
+    r = {
+        "demandes": int(n),
+        "brier": round(float(sum(d[f"brier_{h}"].sum() for h in DELAIS) / n / len(DELAIS)), 5),
+    }
     for h in DELAIS:
         prevu, reel = d[f"prevu_{h}"].sum() / n, d[f"reel_{h}"].sum() / n
         r[f"apres_{h}"] = {
@@ -86,6 +93,7 @@ def scores(d: pd.DataFrame) -> dict:
             "reel": round(float(reel), 4),
         }
     r["fourchette"] = round(float(d["dedans"].sum() / n), 4)
+    r["fourchette_en_jours"] = round(float(d["dedans_jours"].sum() / n), 4)
     return r
 
 
@@ -97,6 +105,7 @@ def comparer(d: pd.DataFrame, nouvelle: str, ancienne: str, tirages: int = 5000)
     tn, ta = x[choix].sum(axis=1).T
     bas, haut = np.percentile(1 - tn / ta, [2.5, 97.5])
     arr = d.pivot_table(index="arr", columns="methode", values="b", aggfunc="sum")
+    grands = d[d["methode"] == nouvelle].groupby("arr")["n"].sum() >= ASSEZ
     gagnes = float((arr[nouvelle] < arr[ancienne]).mean())
     gain = float(1 - x[:, 0].sum() / x[:, 1].sum())
     return {
@@ -105,6 +114,8 @@ def comparer(d: pd.DataFrame, nouvelle: str, ancienne: str, tirages: int = 5000)
         "haut": round(float(haut), 4),
         "arrondissements_gagnes": round(gagnes, 3),
         "arrondissements": len(arr),
+        "grands_gagnes": int((arr[nouvelle] < arr[ancienne])[grands].sum()),
+        "grands": int(grands.sum()),
         "accepte": bool(gain >= 0.05 and bas > 0 and gagnes >= 2 / 3),
     }
 
@@ -144,7 +155,8 @@ if __name__ == "__main__":
         g = d[d["methode"] == methode]
         resume["par_mois"] = {f"{m:%Y-%m}": scores(x) for m, x in g.groupby("mois")}
         resume["par_arrondissement"] = {a: scores(x) for a, x in g.groupby("arr")}
+        resume["par_type"] = {a: scores(x) for a, x in g.groupby("type") if x["n"].sum() >= ASSEZ}
     texte = json.dumps(resume, ensure_ascii=False, indent=1) + "\n"
-    (dossier / f"{periode}.json").write_text(texte, encoding="utf-8")
+    (dossier / f"{periode}.json").write_text(texte, encoding="utf-8", newline="\n")
     apercu = {k: v for k, v in resume.items() if not k.startswith("par_")}
     print(json.dumps(apercu, ensure_ascii=False, indent=1))

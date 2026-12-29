@@ -1,0 +1,7 @@
+.git
+.venv
+donnees/brut
+**/node_modules
+**/dist
+site
+tests

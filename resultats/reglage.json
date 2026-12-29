@@ -3,6 +3,7 @@
  "sans_assez_de_cas": 3237,
  "scores": {
   "A": {
+   "demandes": 230576,
    "brier": 0.13643,
    "apres_3": {
     "brier": 0.1988,
@@ -24,9 +25,11 @@
     "prevu": 0.9127,
     "reel": 0.9248
    },
-   "fourchette": 0.8023
+   "fourchette": 0.8023,
+   "fourchette_en_jours": 0.9137
   },
   "B10": {
+   "demandes": 230576,
    "brier": 0.12093,
    "apres_3": {
     "brier": 0.17436,
@@ -48,9 +51,11 @@
     "prevu": 0.9124,
     "reel": 0.9248
    },
-   "fourchette": 0.7847
+   "fourchette": 0.7847,
+   "fourchette_en_jours": 0.8911
   },
   "B30": {
+   "demandes": 230576,
    "brier": 0.12077,
    "apres_3": {
     "brier": 0.17425,
@@ -72,9 +77,11 @@
     "prevu": 0.9127,
     "reel": 0.9248
    },
-   "fourchette": 0.7907
+   "fourchette": 0.7907,
+   "fourchette_en_jours": 0.8975
   },
   "B100": {
+   "demandes": 230576,
    "brier": 0.12097,
    "apres_3": {
     "brier": 0.1747,
@@ -96,9 +103,11 @@
     "prevu": 0.9132,
     "reel": 0.9248
    },
-   "fourchette": 0.8009
+   "fourchette": 0.8009,
+   "fourchette_en_jours": 0.9092
   },
   "B300": {
+   "demandes": 230576,
    "brier": 0.12219,
    "apres_3": {
     "brier": 0.17668,
@@ -120,9 +129,11 @@
     "prevu": 0.9136,
     "reel": 0.9248
    },
-   "fourchette": 0.81
+   "fourchette": 0.81,
+   "fourchette_en_jours": 0.9183
   },
   "C10": {
+   "demandes": 230576,
    "brier": 0.12525,
    "apres_3": {
     "brier": 0.17647,
@@ -144,9 +155,11 @@
     "prevu": 0.9019,
     "reel": 0.9248
    },
-   "fourchette": 0.7776
+   "fourchette": 0.7776,
+   "fourchette_en_jours": 0.8812
   },
   "C30": {
+   "demandes": 230576,
    "brier": 0.12486,
    "apres_3": {
     "brier": 0.17683,
@@ -168,9 +181,11 @@
     "prevu": 0.9033,
     "reel": 0.9248
    },
-   "fourchette": 0.7906
+   "fourchette": 0.7906,
+   "fourchette_en_jours": 0.8952
   },
   "C100": {
+   "demandes": 230576,
    "brier": 0.12587,
    "apres_3": {
     "brier": 0.17911,
@@ -192,9 +207,11 @@
     "prevu": 0.9048,
     "reel": 0.9248
    },
-   "fourchette": 0.8027
+   "fourchette": 0.8027,
+   "fourchette_en_jours": 0.9097
   },
   "C300": {
+   "demandes": 230576,
    "brier": 0.12853,
    "apres_3": {
     "brier": 0.18353,
@@ -216,7 +233,8 @@
     "prevu": 0.9058,
     "reel": 0.9248
    },
-   "fourchette": 0.8074
+   "fourchette": 0.8074,
+   "fourchette_en_jours": 0.9162
   }
  },
  "k": {

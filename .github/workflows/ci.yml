@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - run: mkdocs build --strict
+
+  interface:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interface
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: interface/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t delais-311 .
+      - name: Les pages répondent avec 512 Mo de mémoire
+        run: |
+          docker run -d --name demo --memory 512m -p 8000:8000 delais-311
+          for page in /api/sante / /guide/ /api/docs /api/evaluation /api/choix /api/deviner; do
+            curl --fail --silent --output /dev/null --retry 15 --retry-delay 2 --retry-all-errors "http://localhost:8000$page"
+            echo "$page répond"
+          done
+          docker stats --no-stream demo
+
+  deploy:
+    needs: [python, interface, docker]
+    if: github.event_name == 'push' && vars.HEROKU_APP_NAME != ''
+    runs-on: ubuntu-latest
+    concurrency: heroku
+    env:
+      APP: ${{ vars.HEROKU_APP_NAME }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --provenance=false -t "registry.heroku.com/$APP/web" .
+      - run: npm install --global heroku@10
+      # La clé n'est donnée qu'aux deux étapes qui en ont besoin.
+      - name: Envoyer l'image
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: |
+          echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin registry.heroku.com
+          docker push "registry.heroku.com/$APP/web"
+      - name: Mettre en ligne
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: heroku container:release web -a "$APP"
