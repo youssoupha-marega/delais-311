@@ -2,8 +2,9 @@
 
 import json
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
+from functools import partial
 
 import duckdb
 import numpy as np
@@ -32,11 +33,25 @@ group by all
 """
 
 
-def un_mois(base, t: date, variantes: list[tuple[str, int]]) -> tuple[pd.DataFrame, dict]:
+def part_dedans(c: np.ndarray, jour: np.ndarray) -> np.ndarray:
+    """Part de chaque demande dans la fourchette de 10 à 90 %.
+
+    Une case d'un jour peut être à cheval sur une borne : on compte alors la partie dedans.
+    Une méthode bien calibrée donne donc 80 % en moyenne, même avec des jours entiers.
+    """
+    bornes = np.append(c, 1.0)
+    bas, haut = bornes[jour], bornes[jour + 1]
+    largeur = haut - bas
+    commun = np.clip(np.minimum(haut, 0.9) - np.maximum(bas, 0.1), 0, None)
+    pleine = ((bas >= 0.1) & (bas <= 0.9)).astype(float)
+    return np.divide(commun, largeur, out=pleine, where=largeur > 1e-12)
+
+
+def un_mois(t: date, variantes: list[tuple[str, int]]) -> tuple[pd.DataFrame, dict]:
     """Erreurs du mois pour chaque variante, additionnées par type, arrondissement et semaine."""
-    base = base.cursor()
-    m = Methodes(base, t)
-    a = base.execute(ARRIVEES.format(jours=JOURS), [t, t]).df()
+    with duckdb.connect(BASE, read_only=True) as base:
+        m = Methodes(base, t)
+        a = base.execute(ARRIVEES.format(jours=JOURS), [t, t]).df()
     connus = a["type"].map(m.cas) >= MINIMUM
     bilan = {"demandes": int(a["n"].sum()), "sans_assez_de_cas": int(a.loc[~connus, "n"].sum())}
     a = a[connus]
@@ -52,9 +67,7 @@ def un_mois(base, t: date, variantes: list[tuple[str, int]]) -> tuple[pd.DataFra
                 ligne[f"brier_{h}"] = n * (c[h] - ferme) ** 2
                 ligne[f"prevu_{h}"] = n * c[h]
                 ligne[f"reel_{h}"] = n * ferme
-            # Fourchette : premiers jours où 10 % puis 90 % des demandes sont fermées.
-            bas, haut = np.searchsorted(c, 0.10), np.searchsorted(c, 0.90)
-            ligne["dedans"] = n * ((jour + 1 >= bas) & ((haut > JOURS) | (jour + 1 <= haut)))
+            ligne["dedans"] = n * part_dedans(c, jour)
             lignes.append(pd.DataFrame(ligne))
     d = pd.concat(lignes)
     return d.groupby(["mois", "arr", "semaine", "methode", "k"], as_index=False).sum(
@@ -109,8 +122,8 @@ if __name__ == "__main__":
     else:
         choix = json.loads((dossier / "reglage.json").read_text(encoding="utf-8"))["k"]
         variantes = [("A", 0), ("B", choix["B"]), ("C", choix["C"])]
-    with duckdb.connect(BASE, read_only=True) as base, ThreadPoolExecutor(4) as groupe:
-        mois = list(groupe.map(lambda t: un_mois(base, t, variantes), PERIODES[periode]))
+    with ProcessPoolExecutor(6) as groupe:
+        mois = list(groupe.map(partial(un_mois, variantes=variantes), PERIODES[periode]))
     d = pd.concat([x for x, _ in mois])
     resume = {
         "demandes": sum(b["demandes"] for _, b in mois),

@@ -57,3 +57,4 @@ Mesure : score de Brier moyen à 3, 10, 30 et 90 jours.
 ## Modifications
 
 - **29 décembre 2026, avant tout calcul de délai :** le contrôle des statuts a arrêté le calcul. Le statut « Réactivée » (74 demandes sur 1 759 613) manquait à la liste. Il est compté comme ouvert.
+- **29 décembre 2026, après le réglage et avant l'ouverture du test :** le protocole ne disait pas comment compter la fourchette avec des jours entiers. Le premier calcul comptait un jour entier dès qu'il touchait une borne, et donnait 90 % même pour une bonne méthode. Un jour à cheval compte maintenant pour sa partie dedans. Le seuil de 75 à 87 % ne change pas.
