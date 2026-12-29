@@ -53,3 +53,7 @@ Mesure : score de Brier moyen à 3, 10, 30 et 90 jours.
 ## Ce qu'on n'a pas le droit de dire
 
 « Réglée », « réparée », « tel arrondissement travaille mieux », « votre demande sera fermée le… », ni la cause d'un délai. On dit : « parmi 100 demandes semblables ».
+
+## Modifications
+
+- **29 décembre 2026, avant tout calcul de délai :** le contrôle des statuts a arrêté le calcul. Le statut « Réactivée » (74 demandes sur 1 759 613) manquait à la liste. Il est compté comme ouvert.

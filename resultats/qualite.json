@@ -1,0 +1,30 @@
+{
+ "mesures": {
+  "lignes": 1759613,
+  "lignes_repetees": 0,
+  "statuts_inconnus": 0,
+  "dates_fautives": 0.0,
+  "types_vides": 0.0,
+  "arrondissements_vides": 0.0,
+  "fermetures_en_lot": 0.03192,
+  "mois_le_plus_faible": 0.71357,
+  "dernier_depot": "2026-12-28 21:51",
+  "derniere_date": "2026-12-28 22:40"
+ },
+ "regles": {
+  "toutes les lignes": true,
+  "aucune ligne répétée": true,
+  "fichier inchangé pendant la lecture": true,
+  "statuts connus": true,
+  "dates (0,1 % au plus)": true,
+  "types remplis (1 % au plus)": true,
+  "arrondissements remplis (1 % au plus)": true,
+  "lots (10 % au plus)": true,
+  "aucun mois à moitié vide": true
+ },
+ "source": {
+  "total": 1759613,
+  "avant": "2026-12-29T12:05:49.585270",
+  "apres": "2026-12-29T12:05:49.585270"
+ }
+}
