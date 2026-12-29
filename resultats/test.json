@@ -1,0 +1,1205 @@
+{
+ "demandes": 411336,
+ "sans_assez_de_cas": 5495,
+ "scores": {
+  "A": {
+   "brier": 0.13696,
+   "apres_3": {
+    "brier": 0.20572,
+    "prevu": 0.4108,
+    "reel": 0.4185
+   },
+   "apres_10": {
+    "brier": 0.17198,
+    "prevu": 0.6602,
+    "reel": 0.6768
+   },
+   "apres_30": {
+    "brier": 0.11376,
+    "prevu": 0.8166,
+    "reel": 0.834
+   },
+   "apres_90": {
+    "brier": 0.05637,
+    "prevu": 0.9188,
+    "reel": 0.9292
+   },
+   "fourchette": 0.8083
+  },
+  "B30": {
+   "brier": 0.1189,
+   "apres_3": {
+    "brier": 0.17988,
+    "prevu": 0.4123,
+    "reel": 0.4185
+   },
+   "apres_10": {
+    "brier": 0.14597,
+    "prevu": 0.6631,
+    "reel": 0.6768
+   },
+   "apres_30": {
+    "brier": 0.09759,
+    "prevu": 0.8188,
+    "reel": 0.834
+   },
+   "apres_90": {
+    "brier": 0.05215,
+    "prevu": 0.9192,
+    "reel": 0.9292
+   },
+   "fourchette": 0.8006
+  },
+  "C30": {
+   "brier": 0.12149,
+   "apres_3": {
+    "brier": 0.18271,
+    "prevu": 0.4109,
+    "reel": 0.4185
+   },
+   "apres_10": {
+    "brier": 0.14912,
+    "prevu": 0.6614,
+    "reel": 0.6768
+   },
+   "apres_30": {
+    "brier": 0.09999,
+    "prevu": 0.8153,
+    "reel": 0.834
+   },
+   "apres_90": {
+    "brier": 0.05416,
+    "prevu": 0.917,
+    "reel": 0.9292
+   },
+   "fourchette": 0.7974
+  }
+ },
+ "B_contre_A": {
+  "gain": 0.1319,
+  "bas": 0.1261,
+  "haut": 0.1371,
+  "arrondissements_gagnes": 0.794,
+  "arrondissements": 34,
+  "accepte": true
+ },
+ "C_contre_B": {
+  "gain": -0.0218,
+  "bas": -0.025,
+  "haut": -0.0185,
+  "arrondissements_gagnes": 0.118,
+  "arrondissements": 34,
+  "accepte": false
+ },
+ "methode": "B",
+ "k": 30,
+ "calibree": true,
+ "par_mois": {
+  "2025-09": {
+   "brier": 0.12075,
+   "apres_3": {
+    "brier": 0.16847,
+    "prevu": 0.3894,
+    "reel": 0.4091
+   },
+   "apres_10": {
+    "brier": 0.14448,
+    "prevu": 0.622,
+    "reel": 0.6437
+   },
+   "apres_30": {
+    "brier": 0.11011,
+    "prevu": 0.7811,
+    "reel": 0.8023
+   },
+   "apres_90": {
+    "brier": 0.05994,
+    "prevu": 0.8941,
+    "reel": 0.9078
+   },
+   "fourchette": 0.8105
+  },
+  "2025-10": {
+   "brier": 0.11965,
+   "apres_3": {
+    "brier": 0.17095,
+    "prevu": 0.4133,
+    "reel": 0.4195
+   },
+   "apres_10": {
+    "brier": 0.14713,
+    "prevu": 0.6458,
+    "reel": 0.6712
+   },
+   "apres_30": {
+    "brier": 0.10138,
+    "prevu": 0.7991,
+    "reel": 0.8298
+   },
+   "apres_90": {
+    "brier": 0.05912,
+    "prevu": 0.9042,
+    "reel": 0.9095
+   },
+   "fourchette": 0.8086
+  },
+  "2025-11": {
+   "brier": 0.11157,
+   "apres_3": {
+    "brier": 0.18474,
+    "prevu": 0.4378,
+    "reel": 0.4508
+   },
+   "apres_10": {
+    "brier": 0.13722,
+    "prevu": 0.6863,
+    "reel": 0.7391
+   },
+   "apres_30": {
+    "brier": 0.07664,
+    "prevu": 0.8332,
+    "reel": 0.873
+   },
+   "apres_90": {
+    "brier": 0.0477,
+    "prevu": 0.9245,
+    "reel": 0.9316
+   },
+   "fourchette": 0.8165
+  },
+  "2025-12": {
+   "brier": 0.11701,
+   "apres_3": {
+    "brier": 0.18939,
+    "prevu": 0.4774,
+    "reel": 0.4493
+   },
+   "apres_10": {
+    "brier": 0.15412,
+    "prevu": 0.7275,
+    "reel": 0.7139
+   },
+   "apres_30": {
+    "brier": 0.08354,
+    "prevu": 0.8605,
+    "reel": 0.8632
+   },
+   "apres_90": {
+    "brier": 0.041,
+    "prevu": 0.9391,
+    "reel": 0.9486
+   },
+   "fourchette": 0.7741
+  },
+  "2026-01": {
+   "brier": 0.10797,
+   "apres_3": {
+    "brier": 0.19347,
+    "prevu": 0.4475,
+    "reel": 0.4575
+   },
+   "apres_10": {
+    "brier": 0.13523,
+    "prevu": 0.7202,
+    "reel": 0.7443
+   },
+   "apres_30": {
+    "brier": 0.06713,
+    "prevu": 0.8613,
+    "reel": 0.8979
+   },
+   "apres_90": {
+    "brier": 0.03606,
+    "prevu": 0.9392,
+    "reel": 0.9576
+   },
+   "fourchette": 0.8108
+  },
+  "2026-02": {
+   "brier": 0.11024,
+   "apres_3": {
+    "brier": 0.19738,
+    "prevu": 0.4554,
+    "reel": 0.4979
+   },
+   "apres_10": {
+    "brier": 0.13704,
+    "prevu": 0.7096,
+    "reel": 0.7587
+   },
+   "apres_30": {
+    "brier": 0.07175,
+    "prevu": 0.8526,
+    "reel": 0.8882
+   },
+   "apres_90": {
+    "brier": 0.0348,
+    "prevu": 0.9377,
+    "reel": 0.9565
+   },
+   "fourchette": 0.786
+  },
+  "2026-03": {
+   "brier": 0.11755,
+   "apres_3": {
+    "brier": 0.18223,
+    "prevu": 0.4163,
+    "reel": 0.457
+   },
+   "apres_10": {
+    "brier": 0.14358,
+    "prevu": 0.6607,
+    "reel": 0.6903
+   },
+   "apres_30": {
+    "brier": 0.09634,
+    "prevu": 0.8184,
+    "reel": 0.8367
+   },
+   "apres_90": {
+    "brier": 0.04805,
+    "prevu": 0.9227,
+    "reel": 0.9411
+   },
+   "fourchette": 0.7942
+  },
+  "2026-04": {
+   "brier": 0.12196,
+   "apres_3": {
+    "brier": 0.17907,
+    "prevu": 0.3986,
+    "reel": 0.3692
+   },
+   "apres_10": {
+    "brier": 0.15368,
+    "prevu": 0.6522,
+    "reel": 0.6524
+   },
+   "apres_30": {
+    "brier": 0.09935,
+    "prevu": 0.8136,
+    "reel": 0.8443
+   },
+   "apres_90": {
+    "brier": 0.05572,
+    "prevu": 0.9198,
+    "reel": 0.9303
+   },
+   "fourchette": 0.8098
+  },
+  "2026-05": {
+   "brier": 0.12377,
+   "apres_3": {
+    "brier": 0.1808,
+    "prevu": 0.3947,
+    "reel": 0.387
+   },
+   "apres_10": {
+    "brier": 0.15214,
+    "prevu": 0.6497,
+    "reel": 0.657
+   },
+   "apres_30": {
+    "brier": 0.10475,
+    "prevu": 0.8138,
+    "reel": 0.8224
+   },
+   "apres_90": {
+    "brier": 0.05739,
+    "prevu": 0.9185,
+    "reel": 0.9257
+   },
+   "fourchette": 0.8008
+  },
+  "2026-06": {
+   "brier": 0.12503,
+   "apres_3": {
+    "brier": 0.17127,
+    "prevu": 0.3867,
+    "reel": 0.3914
+   },
+   "apres_10": {
+    "brier": 0.15036,
+    "prevu": 0.6417,
+    "reel": 0.6291
+   },
+   "apres_30": {
+    "brier": 0.11736,
+    "prevu": 0.8066,
+    "reel": 0.7893
+   },
+   "apres_90": {
+    "brier": 0.06115,
+    "prevu": 0.9131,
+    "reel": 0.9133
+   },
+   "fourchette": 0.7915
+  },
+  "2026-07": {
+   "brier": 0.1228,
+   "apres_3": {
+    "brier": 0.17075,
+    "prevu": 0.3812,
+    "reel": 0.3891
+   },
+   "apres_10": {
+    "brier": 0.14931,
+    "prevu": 0.6341,
+    "reel": 0.6379
+   },
+   "apres_30": {
+    "brier": 0.11231,
+    "prevu": 0.8009,
+    "reel": 0.7971
+   },
+   "apres_90": {
+    "brier": 0.05885,
+    "prevu": 0.912,
+    "reel": 0.9179
+   },
+   "fourchette": 0.803
+  },
+  "2026-08": {
+   "brier": 0.12201,
+   "apres_3": {
+    "brier": 0.17729,
+    "prevu": 0.3923,
+    "reel": 0.4045
+   },
+   "apres_10": {
+    "brier": 0.14234,
+    "prevu": 0.6404,
+    "reel": 0.6425
+   },
+   "apres_30": {
+    "brier": 0.11216,
+    "prevu": 0.803,
+    "reel": 0.8002
+   },
+   "apres_90": {
+    "brier": 0.05626,
+    "prevu": 0.9124,
+    "reel": 0.9221
+   },
+   "fourchette": 0.7954
+  }
+ },
+ "par_arrondissement": {
+  "Ahuntsic - Cartierville": {
+   "brier": 0.12072,
+   "apres_3": {
+    "brier": 0.16106,
+    "prevu": 0.366,
+    "reel": 0.3546
+   },
+   "apres_10": {
+    "brier": 0.13287,
+    "prevu": 0.5785,
+    "reel": 0.5936
+   },
+   "apres_30": {
+    "brier": 0.12635,
+    "prevu": 0.7364,
+    "reel": 0.7651
+   },
+   "apres_90": {
+    "brier": 0.06261,
+    "prevu": 0.889,
+    "reel": 0.9144
+   },
+   "fourchette": 0.8016
+  },
+  "Anjou": {
+   "brier": 0.17538,
+   "apres_3": {
+    "brier": 0.1759,
+    "prevu": 0.363,
+    "reel": 0.2978
+   },
+   "apres_10": {
+    "brier": 0.19843,
+    "prevu": 0.5929,
+    "reel": 0.5084
+   },
+   "apres_30": {
+    "brier": 0.18073,
+    "prevu": 0.7595,
+    "reel": 0.6696
+   },
+   "apres_90": {
+    "brier": 0.14646,
+    "prevu": 0.89,
+    "reel": 0.802
+   },
+   "fourchette": 0.7196
+  },
+  "Baie-d'Urfé": {
+   "brier": 0.04578,
+   "apres_3": {
+    "brier": 0.15454,
+    "prevu": 0.6069,
+    "reel": 1.0
+   },
+   "apres_10": {
+    "brier": 0.02797,
+    "prevu": 0.8327,
+    "reel": 1.0
+   },
+   "apres_30": {
+    "brier": 0.00057,
+    "prevu": 0.976,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 2e-05,
+    "prevu": 0.9952,
+    "reel": 1.0
+   },
+   "fourchette": 0.7745
+  },
+  "Beaconsfield": {
+   "brier": 0.01175,
+   "apres_3": {
+    "brier": 0.02307,
+    "prevu": 0.8535,
+    "reel": 0.8889
+   },
+   "apres_10": {
+    "brier": 0.02128,
+    "prevu": 0.92,
+    "reel": 1.0
+   },
+   "apres_30": {
+    "brier": 0.00226,
+    "prevu": 0.9658,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.00039,
+    "prevu": 0.9821,
+    "reel": 1.0
+   },
+   "fourchette": 0.8718
+  },
+  "Côte-Saint-Luc": {
+   "brier": 0.04196,
+   "apres_3": {
+    "brier": 0.10933,
+    "prevu": 0.7972,
+    "reel": 0.7333
+   },
+   "apres_10": {
+    "brier": 0.05802,
+    "prevu": 0.9173,
+    "reel": 0.9333
+   },
+   "apres_30": {
+    "brier": 0.00035,
+    "prevu": 0.9843,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.00016,
+    "prevu": 0.9906,
+    "reel": 1.0
+   },
+   "fourchette": 0.8138
+  },
+  "Côte-des-Neiges - Notre-Dame-de-Grâce": {
+   "brier": 0.12286,
+   "apres_3": {
+    "brier": 0.17814,
+    "prevu": 0.3535,
+    "reel": 0.3995
+   },
+   "apres_10": {
+    "brier": 0.1792,
+    "prevu": 0.6143,
+    "reel": 0.6695
+   },
+   "apres_30": {
+    "brier": 0.08853,
+    "prevu": 0.8073,
+    "reel": 0.8784
+   },
+   "apres_90": {
+    "brier": 0.04555,
+    "prevu": 0.9102,
+    "reel": 0.9361
+   },
+   "fourchette": 0.8221
+  },
+  "Dollard-des-Ormeaux": {
+   "brier": 0.02887,
+   "apres_3": {
+    "brier": 0.05946,
+    "prevu": 0.8678,
+    "reel": 0.9355
+   },
+   "apres_10": {
+    "brier": 0.0556,
+    "prevu": 0.9454,
+    "reel": 0.9355
+   },
+   "apres_30": {
+    "brier": 0.00034,
+    "prevu": 0.985,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 9e-05,
+    "prevu": 0.9924,
+    "reel": 1.0
+   },
+   "fourchette": 0.7519
+  },
+  "Dorval": {
+   "brier": 0.04088,
+   "apres_3": {
+    "brier": 0.10443,
+    "prevu": 0.8333,
+    "reel": 0.8333
+   },
+   "apres_10": {
+    "brier": 0.05861,
+    "prevu": 0.9299,
+    "reel": 0.9444
+   },
+   "apres_30": {
+    "brier": 0.00034,
+    "prevu": 0.9845,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.00013,
+    "prevu": 0.9918,
+    "reel": 1.0
+   },
+   "fourchette": 0.8101
+  },
+  "Hampstead": {
+   "brier": 0.00065,
+   "apres_3": {
+    "brier": 0.00094,
+    "prevu": 0.9693,
+    "reel": 1.0
+   },
+   "apres_10": {
+    "brier": 0.00078,
+    "prevu": 0.9721,
+    "reel": 1.0
+   },
+   "apres_30": {
+    "brier": 0.0005,
+    "prevu": 0.9777,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.00037,
+    "prevu": 0.9809,
+    "reel": 1.0
+   },
+   "fourchette": 0.8374
+  },
+  "Kirkland": {
+   "brier": 0.02687,
+   "apres_3": {
+    "brier": 0.07411,
+    "prevu": 0.7366,
+    "reel": 0.875
+   },
+   "apres_10": {
+    "brier": 0.03162,
+    "prevu": 0.8818,
+    "reel": 1.0
+   },
+   "apres_30": {
+    "brier": 0.00156,
+    "prevu": 0.9718,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.0002,
+    "prevu": 0.9887,
+    "reel": 1.0
+   },
+   "fourchette": 0.8351
+  },
+  "L'Île-Bizard - Sainte-Geneviève": {
+   "brier": 0.15659,
+   "apres_3": {
+    "brier": 0.15447,
+    "prevu": 0.1858,
+    "reel": 0.2276
+   },
+   "apres_10": {
+    "brier": 0.21955,
+    "prevu": 0.404,
+    "reel": 0.4822
+   },
+   "apres_30": {
+    "brier": 0.17201,
+    "prevu": 0.6503,
+    "reel": 0.7452
+   },
+   "apres_90": {
+    "brier": 0.08034,
+    "prevu": 0.8326,
+    "reel": 0.9176
+   },
+   "fourchette": 0.804
+  },
+  "LaSalle": {
+   "brier": 0.14046,
+   "apres_3": {
+    "brier": 0.18062,
+    "prevu": 0.2829,
+    "reel": 0.2881
+   },
+   "apres_10": {
+    "brier": 0.19103,
+    "prevu": 0.5616,
+    "reel": 0.5533
+   },
+   "apres_30": {
+    "brier": 0.12954,
+    "prevu": 0.7779,
+    "reel": 0.7852
+   },
+   "apres_90": {
+    "brier": 0.06064,
+    "prevu": 0.9104,
+    "reel": 0.9131
+   },
+   "fourchette": 0.8044
+  },
+  "Lachine": {
+   "brier": 0.14451,
+   "apres_3": {
+    "brier": 0.13411,
+    "prevu": 0.2341,
+    "reel": 0.2216
+   },
+   "apres_10": {
+    "brier": 0.18191,
+    "prevu": 0.4352,
+    "reel": 0.4557
+   },
+   "apres_30": {
+    "brier": 0.1666,
+    "prevu": 0.6255,
+    "reel": 0.6779
+   },
+   "apres_90": {
+    "brier": 0.09541,
+    "prevu": 0.8046,
+    "reel": 0.8749
+   },
+   "fourchette": 0.8338
+  },
+  "Le Plateau-Mont-Royal": {
+   "brier": 0.12278,
+   "apres_3": {
+    "brier": 0.19135,
+    "prevu": 0.3871,
+    "reel": 0.3275
+   },
+   "apres_10": {
+    "brier": 0.14183,
+    "prevu": 0.6719,
+    "reel": 0.658
+   },
+   "apres_30": {
+    "brier": 0.09239,
+    "prevu": 0.8026,
+    "reel": 0.8011
+   },
+   "apres_90": {
+    "brier": 0.06557,
+    "prevu": 0.9096,
+    "reel": 0.9089
+   },
+   "fourchette": 0.8162
+  },
+  "Le Sud-Ouest": {
+   "brier": 0.1366,
+   "apres_3": {
+    "brier": 0.22654,
+    "prevu": 0.4651,
+    "reel": 0.4391
+   },
+   "apres_10": {
+    "brier": 0.18511,
+    "prevu": 0.6987,
+    "reel": 0.6872
+   },
+   "apres_30": {
+    "brier": 0.09504,
+    "prevu": 0.8374,
+    "reel": 0.8523
+   },
+   "apres_90": {
+    "brier": 0.03972,
+    "prevu": 0.9195,
+    "reel": 0.9378
+   },
+   "fourchette": 0.7802
+  },
+  "Mercier - Hochelaga-Maisonneuve": {
+   "brier": 0.12196,
+   "apres_3": {
+    "brier": 0.20956,
+    "prevu": 0.3562,
+    "reel": 0.4158
+   },
+   "apres_10": {
+    "brier": 0.1524,
+    "prevu": 0.6356,
+    "reel": 0.7289
+   },
+   "apres_30": {
+    "brier": 0.08499,
+    "prevu": 0.8121,
+    "reel": 0.8656
+   },
+   "apres_90": {
+    "brier": 0.04087,
+    "prevu": 0.9155,
+    "reel": 0.9425
+   },
+   "fourchette": 0.8305
+  },
+  "Mont-Royal": {
+   "brier": 0.08892,
+   "apres_3": {
+    "brier": 0.1487,
+    "prevu": 0.7529,
+    "reel": 0.8125
+   },
+   "apres_10": {
+    "brier": 0.1272,
+    "prevu": 0.8725,
+    "reel": 0.8125
+   },
+   "apres_30": {
+    "brier": 0.06799,
+    "prevu": 0.9287,
+    "reel": 0.875
+   },
+   "apres_90": {
+    "brier": 0.01178,
+    "prevu": 0.9432,
+    "reel": 0.9375
+   },
+   "fourchette": 0.6216
+  },
+  "Montréal-Est": {
+   "brier": 0.05647,
+   "apres_3": {
+    "brier": 0.07191,
+    "prevu": 0.9224,
+    "reel": 0.8684
+   },
+   "apres_10": {
+    "brier": 0.05401,
+    "prevu": 0.9456,
+    "reel": 0.9211
+   },
+   "apres_30": {
+    "brier": 0.05237,
+    "prevu": 0.9569,
+    "reel": 0.9211
+   },
+   "apres_90": {
+    "brier": 0.04759,
+    "prevu": 0.9619,
+    "reel": 0.9737
+   },
+   "fourchette": 0.7548
+  },
+  "Montréal-Nord": {
+   "brier": 0.13173,
+   "apres_3": {
+    "brier": 0.17856,
+    "prevu": 0.2599,
+    "reel": 0.2797
+   },
+   "apres_10": {
+    "brier": 0.1841,
+    "prevu": 0.5812,
+    "reel": 0.6058
+   },
+   "apres_30": {
+    "brier": 0.11648,
+    "prevu": 0.8098,
+    "reel": 0.8048
+   },
+   "apres_90": {
+    "brier": 0.04778,
+    "prevu": 0.9198,
+    "reel": 0.9274
+   },
+   "fourchette": 0.7831
+  },
+  "Montréal-Ouest": {
+   "brier": 0.00051,
+   "apres_3": {
+    "brier": 0.00076,
+    "prevu": 0.9724,
+    "reel": 1.0
+   },
+   "apres_10": {
+    "brier": 0.00062,
+    "prevu": 0.9751,
+    "reel": 1.0
+   },
+   "apres_30": {
+    "brier": 0.00038,
+    "prevu": 0.9805,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.00026,
+    "prevu": 0.984,
+    "reel": 1.0
+   },
+   "fourchette": 0.8322
+  },
+  "Outremont": {
+   "brier": 0.17737,
+   "apres_3": {
+    "brier": 0.17736,
+    "prevu": 0.413,
+    "reel": 0.3912
+   },
+   "apres_10": {
+    "brier": 0.18567,
+    "prevu": 0.6396,
+    "reel": 0.5632
+   },
+   "apres_30": {
+    "brier": 0.17945,
+    "prevu": 0.7835,
+    "reel": 0.6784
+   },
+   "apres_90": {
+    "brier": 0.167,
+    "prevu": 0.8843,
+    "reel": 0.7769
+   },
+   "fourchette": 0.7369
+  },
+  "Pierrefonds - Roxboro": {
+   "brier": 0.1331,
+   "apres_3": {
+    "brier": 0.14267,
+    "prevu": 0.3626,
+    "reel": 0.3182
+   },
+   "apres_10": {
+    "brier": 0.1549,
+    "prevu": 0.5892,
+    "reel": 0.5264
+   },
+   "apres_30": {
+    "brier": 0.15626,
+    "prevu": 0.793,
+    "reel": 0.7322
+   },
+   "apres_90": {
+    "brier": 0.07858,
+    "prevu": 0.9207,
+    "reel": 0.9048
+   },
+   "fourchette": 0.7685
+  },
+  "Pointe-Claire": {
+   "brier": 0.09554,
+   "apres_3": {
+    "brier": 0.15251,
+    "prevu": 0.8383,
+    "reel": 0.7308
+   },
+   "apres_10": {
+    "brier": 0.08154,
+    "prevu": 0.9291,
+    "reel": 0.9231
+   },
+   "apres_30": {
+    "brier": 0.07418,
+    "prevu": 0.9646,
+    "reel": 0.9231
+   },
+   "apres_90": {
+    "brier": 0.07394,
+    "prevu": 0.9732,
+    "reel": 0.9231
+   },
+   "fourchette": 0.8002
+  },
+  "Rivière-des-Prairies - Pointe-aux-Trembles": {
+   "brier": 0.09582,
+   "apres_3": {
+    "brier": 0.14838,
+    "prevu": 0.5187,
+    "reel": 0.5391
+   },
+   "apres_10": {
+    "brier": 0.12408,
+    "prevu": 0.7231,
+    "reel": 0.7309
+   },
+   "apres_30": {
+    "brier": 0.07463,
+    "prevu": 0.875,
+    "reel": 0.8856
+   },
+   "apres_90": {
+    "brier": 0.0362,
+    "prevu": 0.9418,
+    "reel": 0.9468
+   },
+   "fourchette": 0.796
+  },
+  "Rosemont - La Petite-Patrie": {
+   "brier": 0.10616,
+   "apres_3": {
+    "brier": 0.21199,
+    "prevu": 0.5444,
+    "reel": 0.5507
+   },
+   "apres_10": {
+    "brier": 0.11881,
+    "prevu": 0.8175,
+    "reel": 0.8139
+   },
+   "apres_30": {
+    "brier": 0.06221,
+    "prevu": 0.9248,
+    "reel": 0.9157
+   },
+   "apres_90": {
+    "brier": 0.03161,
+    "prevu": 0.9684,
+    "reel": 0.9615
+   },
+   "fourchette": 0.7808
+  },
+  "Saint-Laurent": {
+   "brier": 0.10853,
+   "apres_3": {
+    "brier": 0.1171,
+    "prevu": 0.4077,
+    "reel": 0.3976
+   },
+   "apres_10": {
+    "brier": 0.14822,
+    "prevu": 0.6085,
+    "reel": 0.6032
+   },
+   "apres_30": {
+    "brier": 0.11529,
+    "prevu": 0.7846,
+    "reel": 0.8082
+   },
+   "apres_90": {
+    "brier": 0.05349,
+    "prevu": 0.9191,
+    "reel": 0.9224
+   },
+   "fourchette": 0.8107
+  },
+  "Saint-Léonard": {
+   "brier": 0.13148,
+   "apres_3": {
+    "brier": 0.14076,
+    "prevu": 0.2843,
+    "reel": 0.2754
+   },
+   "apres_10": {
+    "brier": 0.18125,
+    "prevu": 0.5796,
+    "reel": 0.5187
+   },
+   "apres_30": {
+    "brier": 0.12849,
+    "prevu": 0.7776,
+    "reel": 0.7462
+   },
+   "apres_90": {
+    "brier": 0.07541,
+    "prevu": 0.8851,
+    "reel": 0.8656
+   },
+   "fourchette": 0.7875
+  },
+  "Sainte-Anne-de-Bellevue": {
+   "brier": 0.00041,
+   "apres_3": {
+    "brier": 0.00065,
+    "prevu": 0.9745,
+    "reel": 1.0
+   },
+   "apres_10": {
+    "brier": 0.00048,
+    "prevu": 0.9782,
+    "reel": 1.0
+   },
+   "apres_30": {
+    "brier": 0.00031,
+    "prevu": 0.9826,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.0002,
+    "prevu": 0.9861,
+    "reel": 1.0
+   },
+   "fourchette": 0.8304
+  },
+  "Senneville": {
+   "brier": 0.00067,
+   "apres_3": {
+    "brier": 0.001,
+    "prevu": 0.9684,
+    "reel": 1.0
+   },
+   "apres_10": {
+    "brier": 0.00081,
+    "prevu": 0.9715,
+    "reel": 1.0
+   },
+   "apres_30": {
+    "brier": 0.00049,
+    "prevu": 0.9778,
+    "reel": 1.0
+   },
+   "apres_90": {
+    "brier": 0.00036,
+    "prevu": 0.981,
+    "reel": 1.0
+   },
+   "fourchette": 0.8361
+  },
+  "Verdun": {
+   "brier": 0.14017,
+   "apres_3": {
+    "brier": 0.18651,
+    "prevu": 0.3188,
+    "reel": 0.2929
+   },
+   "apres_10": {
+    "brier": 0.19395,
+    "prevu": 0.614,
+    "reel": 0.6119
+   },
+   "apres_30": {
+    "brier": 0.11546,
+    "prevu": 0.8035,
+    "reel": 0.8234
+   },
+   "apres_90": {
+    "brier": 0.06476,
+    "prevu": 0.9062,
+    "reel": 0.922
+   },
+   "fourchette": 0.799
+  },
+  "Ville de Montréal": {
+   "brier": 0.17108,
+   "apres_3": {
+    "brier": 0.26643,
+    "prevu": 0.4962,
+    "reel": 0.4458
+   },
+   "apres_10": {
+    "brier": 0.22146,
+    "prevu": 0.7115,
+    "reel": 0.6867
+   },
+   "apres_30": {
+    "brier": 0.08949,
+    "prevu": 0.8142,
+    "reel": 0.8614
+   },
+   "apres_90": {
+    "brier": 0.10695,
+    "prevu": 0.8618,
+    "reel": 0.9398
+   },
+   "fourchette": 0.6696
+  },
+  "Ville-Marie": {
+   "brier": 0.08818,
+   "apres_3": {
+    "brier": 0.18812,
+    "prevu": 0.5784,
+    "reel": 0.6065
+   },
+   "apres_10": {
+    "brier": 0.08782,
+    "prevu": 0.8051,
+    "reel": 0.8319
+   },
+   "apres_30": {
+    "brier": 0.05082,
+    "prevu": 0.8956,
+    "reel": 0.9269
+   },
+   "apres_90": {
+    "brier": 0.02595,
+    "prevu": 0.9468,
+    "reel": 0.9779
+   },
+   "fourchette": 0.8051
+  },
+  "Villeray-Saint-Michel - Parc-Extension": {
+   "brier": 0.0926,
+   "apres_3": {
+    "brier": 0.18633,
+    "prevu": 0.5144,
+    "reel": 0.5573
+   },
+   "apres_10": {
+    "brier": 0.09077,
+    "prevu": 0.7617,
+    "reel": 0.7926
+   },
+   "apres_30": {
+    "brier": 0.06106,
+    "prevu": 0.8722,
+    "reel": 0.8774
+   },
+   "apres_90": {
+    "brier": 0.03225,
+    "prevu": 0.955,
+    "reel": 0.9576
+   },
+   "fourchette": 0.7948
+  },
+  "Westmount": {
+   "brier": 0.09427,
+   "apres_3": {
+    "brier": 0.17114,
+    "prevu": 0.7169,
+    "reel": 0.6667
+   },
+   "apres_10": {
+    "brier": 0.15648,
+    "prevu": 0.8757,
+    "reel": 0.8571
+   },
+   "apres_30": {
+    "brier": 0.04899,
+    "prevu": 0.9582,
+    "reel": 0.9524
+   },
+   "apres_90": {
+    "brier": 0.00047,
+    "prevu": 0.9836,
+    "reel": 1.0
+   },
+   "fourchette": 0.7288
+  }
+ }
+}
