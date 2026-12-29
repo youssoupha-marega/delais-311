@@ -10,6 +10,12 @@ La première ouverture peut prendre quelques secondes : le petit serveur se rév
 
 > Projet indépendant, sans lien avec la Ville de Montréal. « Fermée » ne veut pas dire « réglée ».
 
+## Le problème et la solution
+
+- **Le problème :** Après un signalement au 311, on ne sait pas combien de temps attendre.
+- **La solution :** Le site montre en combien de temps 100 demandes semblables ont été fermées, selon le type et l'arrondissement.
+- **Le résultat :** Sur 100 demandes jamais vues, 68 ont été fermées en 10 jours. Le calcul en prévoyait 66.
+
 ## Ce qu'on peut vérifier
 
 - **12 mois jamais vus.** Sur 100 demandes, le calcul en prévoyait 66 fermées en 10 jours. La réalité : 68.
