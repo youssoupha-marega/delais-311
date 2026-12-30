@@ -17,7 +17,7 @@ Gratuite, sans clé, en lecture seule. [Page d'essai](/api/docs)
 import httpx
 
 r = httpx.get(
-    "https://delais-311-8f193274fb7d.herokuapp.com/api/delai",
+    "https://delais-311.youssouphamarega.com/api/delai",
     params={"type": "Nid-de-poule", "arrondissement": "Verdun"},
     timeout=30,
 )
