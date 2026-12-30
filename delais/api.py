@@ -15,6 +15,8 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from delais.protection import proteger
+
 RACINE = Path(__file__).parent.parent
 RESUME = RACINE / "donnees" / "resume.db"
 Texte = Annotated[str, Query(max_length=200)]
@@ -116,6 +118,7 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+proteger(app)
 
 
 @app.get("/api/choix", tags=["Délais"], summary="Types de demandes et arrondissements")
