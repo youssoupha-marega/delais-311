@@ -157,7 +157,7 @@ def delai(base: Base, type: Texte, arrondissement: Texte) -> Delai:
 
 
 @app.get("/api/deviner", tags=["Preuves"], summary="Une vraie demande du test, au hasard")
-def deviner(base: Base, id: Annotated[int | None, Query(ge=0)] = None) -> Partie:
+def deviner(base: Base, id: Annotated[int | None, Query(ge=0, le=2**31)] = None) -> Partie:
     total = base.execute("select count(*) from parties").fetchone()[0]
     numero = randrange(total) if id is None else id
     r = base.execute("select * from parties where id = ?", (numero,)).fetchone()

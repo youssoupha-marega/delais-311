@@ -56,3 +56,7 @@ def test_la_decision_publiee_respecte_le_protocole():
     assert not c["accepte"]
     qualite = json.loads((RACINE / "resultats" / "qualite.json").read_text(encoding="utf-8"))
     assert all(qualite["regles"].values())
+
+
+def test_un_numero_immense_est_refuse(client):
+    assert client.get("/api/deviner", params={"id": 10**20}).status_code == 422
